@@ -2,5 +2,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: network-system
-# This controller only publishes IPv6 AAAA records; pause until IPv6 is restored.
-resources: []
+resources:
+  - ./secret.yaml
+  - ./external-dns.yaml
