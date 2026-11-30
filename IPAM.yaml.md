@@ -1,5 +1,8 @@
 # IP addresses pinned in this repository.
 #
+# Temporary state: external IPv6 service pools and routing are disabled pending a cluster rebuild.
+# The IPv6 allocations below are retained as restoration references, not active MetalLB pools.
+#
 # IPv6 conventions (router plan 2026-11-27):
 #   MLB_V6_PREFIX = last /64 of the Comcast-delegated /60, now 2601:c2:a00:74cf.
 #                   It changes if Comcast renumbers. The router script v6-metallb-list and the

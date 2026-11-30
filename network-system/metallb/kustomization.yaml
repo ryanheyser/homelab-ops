@@ -6,7 +6,5 @@ resources:
   # renovate: registryUrl=https://metallb.github.io/metallb
   # - ./frr.yaml
   - ./metallb.yaml
-  # Pools/peer/advertisement use ${MLB_V6_PREFIX} (Flux postBuild substitution).
+  # IPv6 pools and route advertisement are temporarily disabled.
   - ./config.yaml
-  # CronJob that keeps flux-system/cluster-ipv6-prefix current.
-  - ./ipv6-prefix-sync.yaml

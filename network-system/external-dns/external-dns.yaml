@@ -1,10 +1,10 @@
 ---
-# external-dns: publishes AAAA records for heyser.xyz in Cloudflare.
+# external-dns: reconciles owned AAAA records for heyser.xyz in Cloudflare.
 #
 # Source: LoadBalancer Services with an external-dns.kubernetes.io/hostname
 # annotation (today only traefik). Targets come from the Service's MetalLB
-# status, so a Comcast prefix change (ipv6-prefix-sync -> new VIP) updates the
-# AAAA records within one event-triggered loop.
+# status. IPv6 VIPs are temporarily disabled pending a cluster rebuild, so no
+# AAAA targets are expected during this period.
 #
 # A records stay with favonia/cloudflare-ddns (cloudflare-ddns/cronjob.yaml):
 # the public IPv4 is NAT'd on the router and is not visible in the cluster.
