@@ -5,7 +5,8 @@ This namespace contains the cluster networking and edge services that expose, se
 Current components include:
 
 * [adguard](adguard/): network DNS resolver and filter, on IPv4 VIP `10.0.100.3`.
-* [authentik](authentik/): identity provider (SSO) for web apps behind Traefik.
+* [authentik](authentik/): identity provider (SSO) for web apps behind Traefik; temporarily pinned to
+  `2026.8.5` after the `2026.8.7` rollout failed readiness, pending cluster stabilization.
 * [blocky](blocky/): DNS proxy and ad blocker with a Valkey cache; both are temporarily disabled pending
   the cluster rebuild.
 * [calico](calico/): commented-out Calico `IPReservation` examples for the AdGuard and Traefik VIPs (not
