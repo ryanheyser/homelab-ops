@@ -7,6 +7,7 @@ spec:
   driftDetection:
     mode: enabled
   interval: 15m
+  timeout: 20m
   chart:
     spec:
       # renovate: registryUrl=https://metallb.github.io/metallb
