@@ -18,18 +18,13 @@ desired state of applications and platform services from there.
 
 ## :globe_with_meridians:&nbsp; Networking
 
-* The cluster is IPv4/IPv6 dual-stack. Services that need an IPv6 address use `ipFamilyPolicy: PreferDualStack`
-  with IPv4 listed first.
+* External IPv6 service addressing and routing are temporarily disabled pending a cluster rebuild.
+  LoadBalancer Services use IPv4 single-stack while this is in effect.
 * [MetalLB](network-system/metallb/) advertises LoadBalancer VIPs to the router over BGP. IPv4 VIPs come from
-  `10.0.100.0/24` (system) and `10.0.101.0/24` (default); IPv6 VIPs come from the matching `/112` ranges in a
-  public `/64` delegated by the ISP.
-* The delegated IPv6 prefix can change. The `ipv6-prefix-sync` CronJob writes the current prefix to the
-  `flux-system/cluster-ipv6-prefix` ConfigMap, and Flux substitutes it as `${MLB_V6_PREFIX}` in the
-  `network-system` and `default` Kustomizations.
+  `10.0.100.0/24` (system) and `10.0.101.0/24` (default).
 * Public DNS for `heyser.xyz` is split by record type:
-  [cloudflare-ddns](network-system/cloudflare-ddns/) keeps the A records on the router's public IPv4, and
-  [external-dns](network-system/external-dns/) publishes AAAA records from the Traefik Service's IPv6 VIP.
-* [IPAM.yaml.md](IPAM.yaml.md) lists every reserved address, IPv4 and IPv6.
+  [cloudflare-ddns](network-system/cloudflare-ddns/) keeps the A records on the router's public IPv4.
+* [IPAM.yaml.md](IPAM.yaml.md) lists reserved addresses, including IPv6 allocations held for later restoration.
 
 ## :wrench:&nbsp; Workloads (by namespace / area)
 
