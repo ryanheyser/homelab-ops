@@ -1,9 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: default
+# Keep the release and its data, but stop syncing missing Vault secrets until credentials are restored.
 resources:
 - ./certificate.yaml
 - ./pvc.yaml
-- ./secret.yaml
 - ./ownfoil.yaml
 - ./tailscale.yaml

@@ -1,6 +1,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: network-system
-resources:
-- ./secret.yaml
-- ./cronjob.yaml
+# Temporarily disabled until the Cloudflare DDNS token is restored in Vault.
+resources: []
