@@ -139,9 +139,9 @@ spec:
           nginx.ingress.kubernetes.io/proxy-request-buffering: "on"
           gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Media
-          # gethomepage.dev/icon: mangayomi-server.svg
-          gethomepage.dev/name: Mangayomi Server
-          gethomepage.dev/description: Mangayomi Server is a self-hosted manga and webtoon index application that allows you to sync your manga and webtoon collections reading completion with your local devices.
+          gethomepage.dev/icon: https://raw.githubusercontent.com/kodjodevf/mangayomi/HEAD/assets/app_icons/icon-red.png
+          gethomepage.dev/name: Mangayomi Sync Server
+          gethomepage.dev/description: Mangayomi Sync Server is a self-hosted manga and webtoon index application that allows you to sync your manga and webtoon collections reading completion with your local devices.
         hosts:
         - host: &host "mangayomi-sync-server.homelab.heyser.xyz"
           paths:
