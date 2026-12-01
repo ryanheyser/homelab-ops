@@ -10,7 +10,8 @@ Current components include:
   the cluster rebuild.
 * [calico](calico/): commented-out Calico `IPReservation` examples for the AdGuard and Traefik VIPs (not
   applied).
-* [cloudflare-ddns](cloudflare-ddns/): keeps the `heyser.xyz` A records on the router's public IPv4.
+* [cloudflare-ddns](cloudflare-ddns/): temporarily disabled until its Vault token is restored; existing
+  `heyser.xyz` A records will not be reconciled while paused.
 * [external-dns](external-dns/): publishes `heyser.xyz` AAAA records from Traefik's IPv6 VIP. This IPv6-only
   controller is temporarily disabled pending the cluster rebuild; while disabled, existing AAAA records are not
   reconciled.

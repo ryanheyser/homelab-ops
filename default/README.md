@@ -19,7 +19,7 @@ Current workloads in this namespace include:
 * [mangayomi-sync-server](mangayomi-sync-server/)
 * [navidrome](navidrome/)
 * [ollama](ollama/)
-* [ownfoil](ownfoil/)
+* [ownfoil](ownfoil/) (temporarily paused until its required Vault entries are restored)
 * [prowlarr](prowlarr/)
 * [qbittorrent](qbittorrent/)
 * [shelfmark](shelfmark/)

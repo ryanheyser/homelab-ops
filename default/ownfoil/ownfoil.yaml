@@ -30,6 +30,7 @@ spec:
   values:
     controllers:
       main:
+        replicas: 0 # Temporarily pause until required Vault entries are restored.
         defaultContainerOptions:
           resources:
             requests:
