@@ -168,6 +168,15 @@ spec:
       backup:
         enabled: true
         cronjob:
+          # This cluster's PostgreSQL superuser is authentik, not postgres.
+          command:
+            - /bin/bash
+            - -c
+            - >-
+              PGPASSWORD="$(< /opt/bitnami/postgresql/secrets/userPassword)"
+              PGUSER=authentik pg_dumpall --clean --if-exists --load-via-partition-root
+              --quote-all-identifiers --no-password
+              --file="${PGDUMP_DIR}/pg_dumpall-$(date '+%Y-%m-%d-%H-%M').pgdump"
           podSecurityContext:
             enabled: true
             fsGroup: 3001
