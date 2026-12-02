@@ -1,0 +1,165 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: romm
+  namespace: default
+spec:
+  dependsOn:
+    - name: romm-valkey
+  driftDetection:
+    mode: enabled
+  interval: 15m
+  chart:
+    spec:
+      # renovate: registryUrl=https://bjw-s-labs.github.io/helm-charts
+      chart: app-template
+      version: 5.3.0
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s
+        namespace: flux-system
+  maxHistory: 2
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    controllers:
+      main:
+        replicas: 1
+        extraSelectorLabels:
+          homelab.heyser.xyz/component: romm
+        defaultContainerOptions:
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              memory: 4Gi
+        annotations:
+          reloader.stakater.com/auto: "true"
+        pod:
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext:
+            fsGroup: 3001
+            fsGroupChangePolicy: OnRootMismatch
+            supplementalGroups: [568, 911, 1000, 1001]
+        containers:
+          main:
+            image:
+              # renovate: repository=rommapp/romm
+              repository: rommapp/romm
+              tag: 5.4.1
+              # Multi-architecture manifest digest for RomM 5.4.1.
+              digest: sha256:8677fb7b81b1d3db20b849e989a1dadc2a11159e51eb34a2acdcb01102274edf
+              pullPolicy: IfNotPresent
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 1000
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+            env:
+              TZ: America/New_York
+              ROMM_DB_DRIVER: mariadb
+              DB_HOST: "10.0.0.8"
+              DB_PORT: "3308"
+              DB_NAME: romm
+              DB_USER: romm
+              REDIS_HOST: romm-valkey
+              REDIS_PORT: "6379"
+              OIDC_ENABLED: "true"
+              OIDC_PROVIDER: authentik
+              OIDC_SERVER_APPLICATION_URL: https://auth.homelab.heyser.xyz/application/o/romm
+              OIDC_REDIRECT_URI: https://romm.homelab.heyser.xyz/api/oauth/openid
+              ROMM_BASE_URL: https://romm.homelab.heyser.xyz
+              OIDC_AUTOLOGIN: "true"
+              OIDC_CLAIM_ROLES: groups
+              OIDC_ROLE_ADMIN: romm-admins
+              OIDC_ROLE_VIEWER: romm-users
+              DISABLE_USERPASS_LOGIN: "true"
+            envFrom:
+              - secretRef:
+                  name: romm-config
+                  optional: false
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 8080
+                  periodSeconds: 10
+                  failureThreshold: 60
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 8080
+                  periodSeconds: 10
+                  failureThreshold: 3
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 8080
+                  periodSeconds: 20
+                  failureThreshold: 3
+    service:
+      main:
+        controller: main
+        type: ClusterIP
+        ports:
+          http:
+            port: 8080
+    ingress:
+      main:
+        className: traefik
+        annotations:
+          kubernetes.io/ingress.class: traefik
+          traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+          traefik.ingress.kubernetes.io/request-maxsize: "0"
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Media
+          gethomepage.dev/icon: romm.svg
+          gethomepage.dev/name: RomM
+          gethomepage.dev/description: RomM is a self-hosted game library manager and emulator.
+        hosts:
+          - host: &host romm.homelab.heyser.xyz
+            paths:
+              - path: /
+                pathType: Prefix
+                service:
+                  identifier: main
+                  port: http
+        tls:
+          - hosts:
+              - *host
+            secretName: romm-homelab-heyser-xyz-tls
+    persistence:
+      config:
+        existingClaim: romm-config
+        globalMounts:
+          - path: /romm/config
+      resources:
+        existingClaim: romm-resources
+        globalMounts:
+          - path: /romm/resources
+      assets:
+        existingClaim: romm-assets
+        globalMounts:
+          - path: /romm/assets
+      library:
+        existingClaim: romm-library
+        globalMounts:
+          - path: /romm/library

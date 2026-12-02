@@ -1,0 +1,21 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: romm-valkey
+spec:
+  podSelector:
+    matchLabels:
+      homelab.heyser.xyz/component: romm-valkey
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              homelab.heyser.xyz/component: romm
+      ports:
+        - protocol: TCP
+          port: 6379
+  egress: []
