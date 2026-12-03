@@ -30,6 +30,16 @@ spec:
         env:
         - name: HOMEPAGE_ALLOWED_HOSTS
           value: homepage.homelab.heyser.xyz # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
+        - name: HOMEPAGE_AUTH_ENABLED
+          value: "true"
+        - name: HOMEPAGE_EXTERNAL_URL
+          value: https://homepage.homelab.heyser.xyz
+        - name: HOMEPAGE_OIDC_ISSUER
+          value: https://auth.homelab.heyser.xyz/application/o/homepage/
+        envFrom:
+          - secretRef:
+              name: homepage-oidc
+              optional: false
         ports:
         - name: http
           containerPort: 3000
