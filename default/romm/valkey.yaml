@@ -54,6 +54,14 @@ spec:
               # Multi-architecture manifest digest for Valkey 9.2.1.
               digest: sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
               pullPolicy: IfNotPresent
+            # Match the image's valkey UID/GID and avoid root-only chown on NFS.
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 999
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
             args:
               - valkey-server
               - /etc/valkey/valkey.conf
