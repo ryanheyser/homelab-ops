@@ -9,7 +9,6 @@ spec:
     mode: enabled
   interval: 15m
   timeout: 10m
-  wait: true
   chart:
     spec:
       # renovate: registryUrl=https://bjw-s-labs.github.io/helm-charts
