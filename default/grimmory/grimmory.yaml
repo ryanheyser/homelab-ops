@@ -1,3 +1,4 @@
+---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -43,10 +44,10 @@ spec:
           securityContext:
             fsGroup: 0
             fsGroupChangePolicy: "OnRootMismatch"
-            supplementalGroups: [ 568, 911, 1000, 1001, 3001 ]
+            supplementalGroups: [568, 911, 1000, 1001, 3001]
           tolerations:
-          - key: "arm"
-            operator: "Exists"
+            - key: "arm"
+              operator: "Exists"
         containers:
           main:
             image:
@@ -58,16 +59,17 @@ spec:
               runAsGroup: 0
               allowPrivilegeEscalation: true
               capabilities:
-                add: [ "CAP_SETGID", "CAP_SETUID" ]
+                add: ["CAP_SETGID", "CAP_SETUID"]
             env:
               TZ: America/New_York
               SWAGGER_ENABLED: "false"
               USER_ID: "1000"
               GROUP_ID: "3001"
+              OIDC_ALLOW_UNSAFE_HOSTS: "true"
             envFrom:
-            - secretRef:
-                name: grimmory-config
-                optional: false
+              - secretRef:
+                  name: grimmory-config
+                  optional: false
     service:
       main:
         controller: main
@@ -89,17 +91,17 @@ spec:
           gethomepage.dev/name: grimmory
           gethomepage.dev/description: grimmory is a self-hosted book management and reading application built with Node.js, Express, and React. It provides a user-friendly interface for organizing and reading your book collection, with features like multi-user support, reading progress tracking, and mobile device compatibility.
         hosts:
-        - host: &host "grimmory.homelab.heyser.xyz"
-          paths:
-          - path: /
-            pathType: Prefix
-            service:
-              identifier: main
-              port: http
+          - host: &host "grimmory.homelab.heyser.xyz"
+            paths:
+              - path: /
+                pathType: Prefix
+                service:
+                  identifier: main
+                  port: http
         tls:
-        - hosts:
-          - *host
-          secretName: grimmory-homelab-heyser-xyz-tls
+          - hosts:
+              - *host
+            secretName: grimmory-homelab-heyser-xyz-tls
 
     persistence:
       grimmory-data:
@@ -107,22 +109,22 @@ spec:
         advancedMounts:
           main:
             main:
-            - path: "/app/data"
-              readOnly: false
+              - path: "/app/data"
+                readOnly: false
       grimmory-books:
         existingClaim: grimmory-books
         advancedMounts:
           main:
             main:
-            - path: "/books"
-              readOnly: false
+              - path: "/books"
+                readOnly: false
       grimmory-bookdrop:
         existingClaim: grimmory-bookdrop
         advancedMounts:
           main:
             main:
-            - path: "/bookdrop"
-              readOnly: false
+              - path: "/bookdrop"
+                readOnly: false
       # grimmory-nginx:
       #   type: emptyDir
       #   advancedMounts:
@@ -135,5 +137,5 @@ spec:
         advancedMounts:
           main:
             main:
-            - path: "/var/lib/nginx/logs"
-              readOnly: false
+              - path: "/var/lib/nginx/logs"
+                readOnly: false
