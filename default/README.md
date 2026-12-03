@@ -47,7 +47,9 @@ Keep local authentication available until an OIDC login has been verified.
   `https://audiobookshelf.homelab.heyser.xyz/auth/openid/callback` and
   `https://audiobookshelf.homelab.heyser.xyz/auth/openid/mobile-redirect`.
 * **Grimmory:** Vault path `grimmoryOidc`; public client with PKCE, so it uses a client ID and no client secret.
-  Callback: `https://grimmory.homelab.heyser.xyz/oauth2-callback`.
+  Callback: `https://grimmory.homelab.heyser.xyz/oauth2-callback`. Its workload sets
+  `OIDC_ALLOW_UNSAFE_HOSTS=true` so Grimmory can reach the trusted private-network Authentik issuer; this relaxes
+  outbound SSRF filtering for OIDC requests.
 * **Immich:** Vault path `immichOidc`; callbacks `app.immich:///oauth-callback`,
   `https://immich.homelab.heyser.xyz/auth/login`, and
   `https://immich.homelab.heyser.xyz/user-settings`.
