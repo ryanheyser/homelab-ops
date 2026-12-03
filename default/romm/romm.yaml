@@ -96,6 +96,9 @@ spec:
               - secretRef:
                   name: romm-streaming-config
                   optional: true
+              - secretRef:
+                  name: romm-metadata-config
+                  optional: true
             probes:
               startup:
                 enabled: true

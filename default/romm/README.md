@@ -59,6 +59,44 @@ Hasheous. RomM does not automatically populate its database just because the lib
 daily Quick scan will keep the catalogue updated afterwards. Other metadata sources that require API credentials
 can be added later through Vault and External Secrets.
 
+Credential-backed metadata providers are stubbed through `romm-metadata-config`. Their environment variables
+remain empty until the corresponding property is added to Vault's existing `rommConfig` entry, so the providers
+stay inactive until credentials are supplied:
+
+| Provider | Vault property |
+| --- | --- |
+| IGDB | `igdbClientId`, `igdbClientSecret` |
+| MobyGames | `mobyGamesApiKey` |
+| ScreenScraper | `screenScraperUser`, `screenScraperPassword` |
+| SteamGridDB | `steamGridDbApiKey` |
+| RetroAchievements | `retroAchievementsApiKey` |
+
+Obtain credentials from each provider:
+
+1. **IGDB:** Create a Twitch account and enable two-factor authentication. In the
+   [Twitch Developer Console](https://dev.twitch.tv/console/apps/create), register a `Confidential` application
+   (IGDB's setup guide says to use `localhost` for the unused redirect URL), then generate a client secret. Save
+   the application's client ID and secret. See the [IGDB setup guide](https://api-docs.igdb.com/#getting-started).
+2. **MobyGames:** Request an API key using the [MobyGames API access page](https://www.mobygames.com/info/api/);
+   follow its current access and usage terms.
+3. **ScreenScraper:** Create or sign in to a ScreenScraper account and use that account's username and password.
+   Review the [ScreenScraper WebAPI terms](https://www.screenscraper.fr/webapi2.php?debut=0&numpage=0): API
+   integrations must be freely distributed or approved by ScreenScraper.
+4. **SteamGridDB:** Create or sign in to an account, then generate an API key from
+   [Profile Preferences](https://www.steamgriddb.com/profile/preferences). See the
+   [SteamGridDB API documentation](https://www.steamgriddb.com/api/v2).
+5. **RetroAchievements:** Create or sign in to an account and retrieve its API key from the
+   [account control panel](https://retroachievements.org/controlpanel.php), as described in the
+   [RetroAchievements API documentation](https://api-docs.retroachievements.org/).
+
+Add the values to Vault's existing `rommConfig` entry using the property names in the table. Include them in the
+`homelab-infrastructure` secret initialization source if they need to survive a Vault rebuild. Never put
+credentials in this repository. After Vault is updated, the ExternalSecret refreshes within 30 minutes and
+Reloader restarts RomM; run a library scan to fetch metadata from the newly configured providers.
+
+Keyless integrations remain disabled unless enabled in RomM's environment. This change adds no provider
+credentials.
+
 ## Emulator streaming
 
 Streaming is provided by a separate LinuxServer Webstation deployment. The public endpoint
