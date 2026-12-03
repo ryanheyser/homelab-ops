@@ -6,7 +6,10 @@ resources:
   - ./pvc.yaml
   - ./certificate.yaml
   - ./secret.yaml
+  - ./streaming-settings.yaml
   - ./valkey-networkpolicy.yaml
+  - ./streaming-networkpolicy.yaml
   - ./valkey.yaml
   - ./romm.yaml
+  - ./romm-streaming.yaml
   - ./tailscale.yaml

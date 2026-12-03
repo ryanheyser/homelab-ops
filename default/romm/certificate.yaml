@@ -14,3 +14,19 @@ spec:
     name: letsencrypt-prod
     kind: ClusterIssuer
     group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: romm-stream-homelab-heyser-xyz
+spec:
+  subject:
+    organizations:
+      - Heyser
+  secretName: romm-stream-homelab-heyser-xyz-tls
+  dnsNames:
+    - romm-stream.homelab.heyser.xyz
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+    group: cert-manager.io

@@ -63,7 +63,7 @@ spec:
             securityContext:
               runAsNonRoot: true
               runAsUser: 1000
-              runAsGroup: 1000
+              runAsGroup: 3001
               allowPrivilegeEscalation: false
               capabilities:
                 drop: ["ALL"]
@@ -86,10 +86,16 @@ spec:
               OIDC_ROLE_ADMIN: romm-admins
               OIDC_ROLE_VIEWER: romm-users
               DISABLE_USERPASS_LOGIN: "true"
+              ROMM_SESSION_SECURE_COOKIE: "true"
+              HASHEOUS_API_ENABLED: "true"
+              ENABLE_SCHEDULED_RESCAN: "true"
             envFrom:
               - secretRef:
                   name: romm-config
                   optional: false
+              - secretRef:
+                  name: romm-streaming-config
+                  optional: true
             probes:
               startup:
                 enabled: true
@@ -163,3 +169,12 @@ spec:
         existingClaim: romm-library
         globalMounts:
           - path: /romm/library
+      settings:
+        type: configMap
+        name: romm-streaming-settings
+        advancedMounts:
+          main:
+            main:
+              - path: /romm/config/config.yml
+                subPath: config.yml
+                readOnly: true

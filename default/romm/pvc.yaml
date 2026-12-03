@@ -58,6 +58,20 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
+  name: romm-streaming-config
+  annotations:
+    nfs.io/storage-path: "containers/kubernetes/romm/streaming-config"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "nfs-dynamic"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
   name: romm-valkey-data
   annotations:
     nfs.io/storage-path: "containers/kubernetes/romm/valkey"
