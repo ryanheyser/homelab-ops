@@ -22,6 +22,7 @@ Current workloads in this namespace include:
 * [ownfoil](ownfoil/) (temporarily paused until its required Vault entries are restored)
 * [prowlarr](prowlarr/)
 * [qbittorrent](qbittorrent/)
+* [romm](romm/)
 * [shelfmark](shelfmark/)
 * [tautulli](tautulli/)
 * [uptime-kuma](uptime-kuma/)

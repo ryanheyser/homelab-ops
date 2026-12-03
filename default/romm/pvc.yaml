@@ -1,0 +1,70 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-config
+  annotations:
+    nfs.io/storage-path: "containers/kubernetes/romm/config"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "nfs-dynamic"
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-resources
+  annotations:
+    nfs.io/storage-path: "containers/kubernetes/romm/resources"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "nfs-dynamic"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-assets
+  annotations:
+    nfs.io/storage-path: "containers/kubernetes/romm/assets"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "nfs-dynamic"
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-library
+  annotations:
+    nfs.io/storage-path: "games"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "nfs-dynamic"
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-valkey-data
+  annotations:
+    nfs.io/storage-path: "containers/kubernetes/romm/valkey"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "nfs-dynamic"
+  resources:
+    requests:
+      storage: 5Gi
