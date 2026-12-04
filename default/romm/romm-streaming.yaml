@@ -106,11 +106,19 @@ spec:
             secretName: romm-stream-homelab-heyser-xyz-tls
     persistence:
       config:
-        existingClaim: romm-streaming-config
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 2Gi
+        advancedMounts:
+          main:          # Controller name
+            main:         # Container name
+              - path: /config
+      saves:
+        existingClaim: romm-streaming-saves
         advancedMounts:
           main:
             main:
-              - path: /config
+              - path: /config/saves
       library:
         existingClaim: romm-library
         advancedMounts:
