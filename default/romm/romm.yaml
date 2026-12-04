@@ -58,8 +58,7 @@ spec:
               repository: rommapp/romm
               tag: 5.4.1
               # Multi-architecture manifest digest for RomM 5.4.1.
-              digest: sha256:8677fb7b81b1d3db20b849e989a1dadc2a11159e51eb34a2acdcb01102274edf
-              pullPolicy: IfNotPresent
+              pullPolicy: Always
             securityContext:
               runAsNonRoot: true
               runAsUser: 1000
