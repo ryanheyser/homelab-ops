@@ -13,3 +13,18 @@ spec:
   tls:
     - hosts:
         - romm
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: romm-streaming-tailscale
+spec:
+  defaultBackend:
+    service:
+      name: romm-streaming
+      port:
+        number: 3000
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - romm-streaming

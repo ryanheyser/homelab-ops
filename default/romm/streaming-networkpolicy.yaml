@@ -1,0 +1,22 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: romm-streaming
+spec:
+  podSelector:
+    matchLabels:
+      homelab.heyser.xyz/component: romm-streaming
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              homelab.heyser.xyz/component: romm
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network-system
+      ports:
+        - protocol: TCP
+          port: 3000

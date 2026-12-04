@@ -43,10 +43,84 @@ are provisioned as regular users. Because RomM maps the `groups` claim to these 
 those group values are rejected. The login flow redirects directly to Authentik, and local password login is
 disabled; make sure the provider and group claims work before enabling the deployment.
 
+## Metadata and library scans
+
+Hasheous is enabled as the initial metadata source. It does not require an API key; RomM sends ROM hashes to the
+public Hasheous service during scans. RomM also enables its scheduled Quick scan, which runs daily at 3:00 AM
+Eastern Time. The filesystem watcher is intentionally disabled because this library is on NFS.
+
+The `romm-library` claim is mounted at `/romm/library`. RomM's default library layout expects ROMs under
+`/romm/library/roms/<platform>/<game>`; for example, `/romm/library/roms/snes/Example.sfc`. Confirm the TrueNAS
+`games` dataset contains that layout. The `games` dataset is mounted at the library root; if its folders differ
+from the default, configure a matching `filesystem.structure` before scanning.
+
+After confirming the mount contains ROMs, start the first scan in RomM's **Library → Scan** page and select
+Hasheous. RomM does not automatically populate its database just because the library volume is mounted. The
+daily Quick scan will keep the catalogue updated afterwards. Other metadata sources that require API credentials
+can be added later through Vault and External Secrets.
+
+Credential-backed metadata providers are stubbed through `romm-metadata-config`. Their environment variables
+remain empty until the corresponding property is added to Vault's existing `rommConfig` entry, so the providers
+stay inactive until credentials are supplied:
+
+| Provider | Vault property |
+| --- | --- |
+| IGDB | `igdbClientId`, `igdbClientSecret` |
+| MobyGames | `mobyGamesApiKey` |
+| ScreenScraper | `screenScraperUser`, `screenScraperPassword` |
+| SteamGridDB | `steamGridDbApiKey` |
+| RetroAchievements | `retroAchievementsApiKey` |
+
+Obtain credentials from each provider:
+
+1. **IGDB:** Create a Twitch account and enable two-factor authentication. In the
+   [Twitch Developer Console](https://dev.twitch.tv/console/apps/create), register a `Confidential` application
+   (IGDB's setup guide says to use `localhost` for the unused redirect URL), then generate a client secret. Save
+   the application's client ID and secret. See the [IGDB setup guide](https://api-docs.igdb.com/#getting-started).
+2. **MobyGames:** Request an API key using the [MobyGames API access page](https://www.mobygames.com/info/api/);
+   follow its current access and usage terms.
+3. **ScreenScraper:** Create or sign in to a ScreenScraper account and use that account's username and password.
+   Review the [ScreenScraper WebAPI terms](https://www.screenscraper.fr/webapi2.php?debut=0&numpage=0): API
+   integrations must be freely distributed or approved by ScreenScraper.
+4. **SteamGridDB:** Create or sign in to an account, then generate an API key from
+   [Profile Preferences](https://www.steamgriddb.com/profile/preferences). See the
+   [SteamGridDB API documentation](https://www.steamgriddb.com/api/v2).
+5. **RetroAchievements:** Create or sign in to an account and retrieve its API key from the
+   [account control panel](https://retroachievements.org/controlpanel.php), as described in the
+   [RetroAchievements API documentation](https://api-docs.retroachievements.org/).
+
+Add the values to Vault's existing `rommConfig` entry using the property names in the table. Include them in the
+`homelab-infrastructure` secret initialization source if they need to survive a Vault rebuild. Never put
+credentials in this repository. After Vault is updated, the ExternalSecret refreshes within 30 minutes and
+Reloader restarts RomM; run a library scan to fetch metadata from the newly configured providers.
+
+Keyless integrations remain disabled unless enabled in RomM's environment. This change adds no provider
+credentials.
+
+## Emulator streaming
+
+Streaming is provided by a separate LinuxServer Webstation deployment. The public endpoint
+`https://romm-stream.homelab.heyser.xyz/streaming` is protected by the existing Authentik Traefik middleware;
+the `romm-streaming` Tailscale ingress is also available to tailnet users. The streaming broker secret in Vault
+at `rommConfig.authSecretKey` is mapped to `STREAMING_BROKER_SECRET` by the ExternalSecret. This reuses the
+existing Vault value and requires no separate secret or infrastructure change.
+Ensure the Authentik outpost/provider behind the middleware accepts `romm-stream.homelab.heyser.xyz`; RomM's
+OIDC provider alone does not protect the separate streaming endpoint.
+
+Webstation is an amd64-only image, requires an amd64 node, and runs its container initialization as root. The
+desktop user runs with UID 1000 and GID 3001 to preserve the library's group access; no host devices are mounted,
+and the ROM library is mounted read-only. This is a CPU-only deployment; demanding systems may need more
+resources or compatible GPU hardware. Only NES, SNES, Game Boy, Game Boy Color, Game Boy Advance, Genesis, and
+Nintendo 64 are enabled for streaming. Additional platforms can be added to `streaming-settings.yaml`; systems
+requiring BIOS files need those files installed in Webstation's persistent `/config` volume before use.
+
+The RomM `config.yml` is mounted read-only from the `romm-streaming-settings` ConfigMap and managed by Flux.
+Edit `streaming-settings.yaml` rather than changing the file through RomM's UI.
+
 ## Storage and recovery
 
 The library PVC mounts the TrueNAS NFS path `games` at `/romm/library`. RomM's config, metadata/resources,
-uploads/assets, and Valkey append-only data use separate persistent NFS claims. Back up these claims and the
-MariaDB database before upgrades or other recovery work. The Valkey instance is intentionally a single replica;
-it is isolated from other applications, requires authentication, persists its queue/session data, and accepts
-connections only from the RomM pod.
+uploads/assets, streaming desktop configuration, and Valkey append-only data use separate persistent NFS claims.
+Back up these claims and the MariaDB database before upgrades or other recovery work. The Valkey instance is
+intentionally a single replica; it is isolated from other applications, requires authentication, persists its
+queue/session data, and accepts connections only from the RomM pod.
