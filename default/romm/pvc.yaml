@@ -58,9 +58,9 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: romm-streaming-config
+  name: romm-streaming-saves
   annotations:
-    nfs.io/storage-path: "containers/kubernetes/romm/streaming-config"
+    nfs.io/storage-path: "containers/kubernetes/romm/streaming-saves"
 spec:
   accessModes:
     - ReadWriteOnce
