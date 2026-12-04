@@ -105,6 +105,14 @@ spec:
               - *host
             secretName: romm-stream-homelab-heyser-xyz-tls
     persistence:
+      xdg-runtime:
+        type: emptyDir
+        medium: Memory # Optional: keeps Wayland runtime sockets in tmpfs
+        sizeLimit: 512Mi
+        advancedMounts:
+          main:
+            main:
+              - path: /config/.XDG
       config:
         existingClaim: romm-streaming-config
         advancedMounts:
