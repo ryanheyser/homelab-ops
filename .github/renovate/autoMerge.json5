@@ -40,7 +40,8 @@
         "getmeili/meilisearch",
         "rommapp/romm",
         "ghcr.io/0xerr0r/blocky",
-        "ghcr.io/linkwarden/linkwarden"
+        "ghcr.io/linkwarden/linkwarden",
+        "docker.io/valkey/valkey"
       ]
     },
     {
