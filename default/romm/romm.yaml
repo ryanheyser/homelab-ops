@@ -56,7 +56,7 @@ spec:
             image:
               # renovate: repository=rommapp/romm
               repository: rommapp/romm
-              tag: 5.4.1
+              tag: 5.5.2
               # Multi-architecture manifest digest for RomM 5.4.1.
               pullPolicy: Always
             securityContext:
