@@ -50,7 +50,7 @@ spec:
             image:
               # renovate: repository=valkey/valkey
               repository: valkey/valkey
-              tag: 9.2.1-alpine
+              tag: 9.2.2-alpine
               # Multi-architecture manifest digest for Valkey 9.2.1.
               digest: sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
               pullPolicy: IfNotPresent
