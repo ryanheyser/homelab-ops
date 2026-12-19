@@ -53,7 +53,7 @@ spec:
             image:
               # renovate: repository=docker.io/a1ex4/ownfoil
               repository: docker.io/a1ex4/ownfoil
-              tag: 2.5.0
+              tag: 2.5.1
             securityContext:
               runAsUser: 1000
               runAsGroup: 1000
