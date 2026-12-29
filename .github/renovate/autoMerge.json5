@@ -37,6 +37,7 @@
         "ollama/ollama",
         "etherpad/etherpad",
         "valkey/valkey",
+        "docker.io/valkey/valkey",
         "getmeili/meilisearch",
         "rommapp/romm",
         "ghcr.io/0xerr0r/blocky",
