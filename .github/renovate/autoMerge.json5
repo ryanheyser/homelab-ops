@@ -110,6 +110,7 @@
         "immich",
         "frr-k8s",
         "hami",
+        "valkey",
         "csi-driver-nfs"
       ]
     },
